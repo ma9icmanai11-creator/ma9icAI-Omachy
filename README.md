@@ -14,9 +14,9 @@ X11 keymap polling or grabbing is used, and no paid API or model is involved.
 voice/      - microphone capture (via `arecord`, ALSA/PipeWire), opened only
               while recording
 wakeword/   - wake-phrase detection (preserved, not started by default)
-speech/     - speech recognition (Stage 1 stub)
-ai/         - AI assistant (Stage 1 stub)
-tts/        - text-to-speech (Stage 1 stub)
+speech/     - offline whisper.cpp speech recognition
+ai/         - OpenCode free-model routing + optional local Ollama fallback
+tts/        - local espeak/espeak-ng/speech-dispatcher output
 desktop/    - desktop control foundation: control.py (windows, workspaces,
               screen, launcher), policy.py (safety gate), tasks.py
               (background tasks)
@@ -39,8 +39,11 @@ tests/      - test suite
 - **Microphone initialised only on request** — the microphone is opened when
   recording starts and released as soon as recording stops. No continuous
   stream and no duplicate streams.
-- **Speech -> AI -> TTS pipeline** — captured audio is sent through the
-  existing speech-recognition, AI-backend, and text-to-speech stubs.
+- **Speech -> AI -> TTS pipeline** — captured PCM is converted to WAV and
+  transcribed by an existing local whisper.cpp model; OpenCode CLI routes to
+  DeepSeek V4.1 Flash Free, then Nemotron 3.5 Super VL Free; local Ollama is
+  an optional final fallback; local espeak/espeak-ng or speech-dispatcher
+  speaks the answer. No model or dependency is downloaded automatically.
 - **Clear status feedback** — the status indicator and notifications show
   ``idle``, ``listening`` (recording), ``processing`` (transcribing/thinking),
   ``speaking`` (TTS) and ``error`` states, written to ``logs/mic_status.txt``
@@ -69,9 +72,43 @@ listen for "Hey Ma9ic", and the wake-word detector is **not** run in the
 background. The existing wake-word code in `wakeword/` is preserved for
 possible future use; no wake-word code was deleted.
 
-No wake-word engine is installed on this machine, and Stage 2 must not install
-large AI models or use pip. The built-in engine is **`energy`** — a placeholder
-that responds to speech energy, **not** the specific phrase "Hey Ma9ic".
+No wake-word engine is started at runtime. The built-in engine is **`energy`** —
+a placeholder that responds to speech energy, **not** the specific phrase
+"Hey Ma9ic".
+
+## AI and audio backends
+
+Ma9icVoice uses the already-authenticated OpenCode CLI rather than copying
+credentials into this repository. The default model order is
+`opencode/deepseek-v4.1-flash-free`, then
+`opencode/nemotron-3.5-super-vl-free`. OpenCode's own account, model availability
+and free-tier limits still apply. The optional Ollama fallback runs only when
+`[ai].ollama_model` is explicitly set and the model is already installed.
+
+Speech recognition requires an installed whisper.cpp CLI (`whisper-cli` or
+`main`) and an existing local GGML model. It checks a few standard cache/model
+locations automatically; otherwise set `[speech].model` to its full path. TTS auto-detects
+`espeak-ng`, `espeak`, or `spd-say`. Nothing is downloaded and no paid API is
+configured. If a backend is missing or rate-limited, Ma9icVoice reports the
+specific failure instead of pretending it heard or answered you.
+
+Example configuration (edit `config/config.toml`):
+
+```toml
+[speech]
+binary = "auto"
+model = "/absolute/path/to/ggml-base.en.bin"
+language = "en"
+
+[ai]
+opencode_binary = "opencode"
+primary_model = "opencode/deepseek-v4.1-flash-free"
+secondary_model = "opencode/nemotron-3.5-super-vl-free"
+ollama_model = "" # optional; no automatic model pull
+
+[tts]
+binary = "auto"
+```
 
 ## Quick start
 

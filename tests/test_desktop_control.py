@@ -86,7 +86,8 @@ class DesktopControllerTestCase(unittest.TestCase):
     def test_launch_application_runs_launcher_when_confirmed(self, mock_run):
         mock_run.return_value = _completed(0, "", "")
         c = DesktopController(policy=self.policy)
-        ok, msg = c.launch_application("terminal", confirmed=True)
+        with patch.object(c, "_have", return_value=True):
+            ok, msg = c.launch_application("terminal", confirmed=True)
         self.assertTrue(ok)
         self.assertIn("terminal", msg)
         mock_run.assert_called_once_with(
@@ -99,7 +100,8 @@ class DesktopControllerTestCase(unittest.TestCase):
     @patch("desktop.control.subprocess.run")
     def test_launch_application_dry_run_does_not_execute(self, mock_run):
         c = DesktopController(policy=self.policy, dry_run=True)
-        ok, msg = c.launch_application("terminal", confirmed=True)
+        with patch.object(c, "_have", return_value=True):
+            ok, msg = c.launch_application("terminal", confirmed=True)
         self.assertTrue(ok)
         mock_run.assert_not_called()
 
@@ -167,7 +169,8 @@ class DesktopControllerTestCase(unittest.TestCase):
     def test_type_text_types_via_wtype_when_confirmed(self, mock_run):
         mock_run.return_value = _completed(0, "", "")
         c = DesktopController(policy=self.policy)
-        ok, msg = c.type_text("hello terminal", confirmed=True)
+        with patch.object(c, "_have", return_value=True):
+            ok, msg = c.type_text("hello terminal", confirmed=True)
         self.assertTrue(ok)
         self.assertIn("typed 14 characters", msg)
         mock_run.assert_called_once_with(

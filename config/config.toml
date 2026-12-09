@@ -58,3 +58,29 @@ max_bytes = 1048576
 backup_count = 3
 # Also echo logs to stdout.
 stdout = true
+
+
+[speech]
+# Offline whisper.cpp CLI. No model is downloaded automatically.
+binary = "auto"
+model = ""                 # Set to an existing local ggml*.bin model path
+language = "auto"
+sample_rate = 16000
+timeout_seconds = 90
+
+[ai]
+# Uses the existing OpenCode login; no API key is copied into Ma9icVoice.
+opencode_binary = "opencode"
+primary_model = "opencode/deepseek-v4.1-flash-free"
+secondary_model = "opencode/nemotron-3.5-super-vl-free"
+timeout_seconds = 120
+# Optional offline fallback: set model only if Ollama is already installed
+# and that model is already present locally. Never downloads a model.
+ollama_url = "http://127.0.0.1:11434"
+ollama_model = ""
+
+[tts]
+# auto selects the first installed engine: espeak-ng, espeak, then spd-say.
+binary = "auto"
+voice = ""
+timeout_seconds = 60
