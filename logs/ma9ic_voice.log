@@ -1,0 +1,422 @@
+2026-12-09 00:02:29,747 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:02:29,747 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:02:29,750 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1600 frames
+2026-12-09 00:02:29,750 ERROR ma9ic.wakeword.detector: failed to create wake-word engine: No module named 'audioop'
+2026-12-09 00:02:31,239 INFO ma9ic.voice.mic_monitor: Microphone stopped
+2026-12-09 00:02:43,749 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:02:43,753 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.50
+2026-12-09 00:02:54,449 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:02:54,450 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 00:02:54,484 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.50
+2026-12-09 00:02:54,488 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 00:02:54,489 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 00:02:56,320 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:02:56,320 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:02:56,328 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:02:56,499 INFO ma9ic.wakeword.detector: Wake detection muted
+2026-12-09 00:02:56,499 INFO ma9ic.ui.status_indicator: Status: muted 
+2026-12-09 00:02:56,565 INFO ma9ic.wakeword.detector: Wake detection unmuted
+2026-12-09 00:02:56,565 INFO ma9ic.ui.status_indicator: Status: listening 
+2026-12-09 00:02:56,630 INFO ma9ic.wakeword.detector: Wake detection muted
+2026-12-09 00:02:56,631 INFO ma9ic.ui.status_indicator: Status: muted 
+2026-12-09 00:02:56,696 INFO ma9ic.service: VoiceService stopping...
+2026-12-09 00:02:56,704 INFO ma9ic.service: Service loop exited
+2026-12-09 00:02:56,946 INFO ma9ic.voice.mic_monitor: Microphone stopped
+2026-12-09 00:02:56,947 INFO ma9ic.ui.status_indicator: Status: idle Service stopped
+2026-12-09 00:02:56,947 INFO ma9ic.service: VoiceService stopped
+2026-12-09 00:04:34,093 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:04:34,095 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1600 frames
+2026-12-09 00:04:35,635 INFO ma9ic.voice.mic_monitor: Microphone stopped
+2026-12-09 00:04:43,914 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:04:43,923 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.50
+2026-12-09 00:04:52,603 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:04:52,605 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 00:04:52,642 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.50
+2026-12-09 00:04:52,649 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 00:04:52,654 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 00:04:52,654 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+C to stop.
+2026-12-09 00:04:53,056 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:04:53,057 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:04:53,057 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:04:53,074 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:04:56,128 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:04:56,128 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:04:56,129 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:04:56,146 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:04:59,200 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:04:59,201 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:04:59,201 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:04:59,234 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:02,272 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:02,273 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:02,273 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:02,306 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:05,344 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:05,345 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:05,345 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:05,378 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:08,416 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:08,416 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:08,417 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:08,451 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:11,488 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:11,488 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:11,488 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:11,522 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:14,564 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:14,564 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:14,565 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:14,629 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:17,632 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:17,632 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:17,633 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:17,672 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:20,706 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:20,706 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:20,706 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:20,775 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:23,776 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:23,776 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:23,779 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:23,847 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:26,848 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:26,849 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:26,849 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:26,884 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:29,920 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:29,921 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:29,921 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:29,954 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:32,993 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:32,993 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:32,993 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:33,028 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:36,065 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:36,065 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:36,065 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:36,082 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:39,136 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:39,137 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:39,137 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:39,155 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:42,208 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:42,209 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:42,209 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:42,244 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:45,280 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:45,281 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:45,281 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:45,316 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:48,352 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:48,353 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:48,353 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:48,370 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:51,424 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:51,424 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:51,425 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:51,459 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:54,496 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:54,497 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:54,497 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:54,531 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:05:57,568 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:57,569 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:05:57,569 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:05:57,601 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:00,640 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:00,641 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:00,641 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:00,674 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:03,712 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:03,712 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:03,713 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:03,779 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:06,784 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:06,785 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:06,785 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:06,818 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:09,857 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:09,857 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:09,857 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:09,874 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:12,928 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:12,929 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:12,930 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:12,969 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:16,000 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:16,000 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:16,001 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:16,034 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:19,072 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:19,073 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:19,073 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:19,089 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:22,145 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:22,145 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:22,145 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:22,179 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:25,216 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:25,216 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:25,217 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:25,283 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:28,288 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:28,289 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:28,289 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:28,355 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:31,363 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:31,363 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:31,363 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:31,396 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:34,432 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:34,434 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:34,434 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:34,472 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:37,504 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:37,506 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:37,506 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:37,549 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:40,579 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:40,579 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:40,579 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:40,596 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:43,649 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:43,649 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:43,649 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:43,683 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:46,722 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:46,722 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:46,722 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:46,765 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:49,792 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:49,793 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:49,793 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:49,811 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:52,865 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:52,865 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:52,865 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:52,899 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:55,937 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:55,937 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:55,937 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:55,955 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:06:59,008 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:59,009 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:06:59,009 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:06:59,043 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:07:02,080 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:02,081 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:02,081 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:07:02,114 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:07:05,153 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:05,153 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:05,153 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:07:05,171 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:07:08,224 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:08,225 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:08,225 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:07:08,243 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:07:11,297 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:11,297 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:11,298 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:07:11,315 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:07:14,369 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:14,369 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:14,369 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:07:14,403 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:07:17,441 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:17,441 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:07:17,441 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:07:17,459 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:07:19,622 ERROR ma9ic.voice.mic_monitor: microphone stream ended unexpectedly
+2026-12-09 00:07:19,622 ERROR ma9ic.service: microphone error: microphone stream ended unexpectedly
+2026-12-09 00:07:19,622 INFO ma9ic.ui.status_indicator: Status: error microphone stream ended unexpectedly
+2026-12-09 00:07:19,691 ERROR ma9ic.main: Service error: microphone stream ended unexpectedly
+2026-12-09 00:09:04,863 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:09:04,868 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.50
+2026-12-09 00:09:05,031 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:09:05,032 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1600 frames
+2026-12-09 00:09:06,505 INFO ma9ic.voice.mic_monitor: Microphone stopped
+2026-12-09 00:11:23,678 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:11:23,679 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 00:11:23,716 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.50
+2026-12-09 00:11:23,717 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 00:11:23,718 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 00:11:23,718 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+C to stop.
+2026-12-09 00:12:09,361 ERROR ma9ic.voice.mic_monitor: microphone stream ended unexpectedly
+2026-12-09 00:12:09,362 ERROR ma9ic.service: microphone error: microphone stream ended unexpectedly
+2026-12-09 00:12:09,362 INFO ma9ic.ui.status_indicator: Status: error microphone stream ended unexpectedly
+2026-12-09 00:12:09,429 ERROR ma9ic.main: Service error: microphone stream ended unexpectedly
+2026-12-09 00:14:07,777 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:14:07,779 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 00:14:07,849 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70
+2026-12-09 00:14:07,853 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 00:14:07,853 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 00:14:07,854 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+C to stop.
+2026-12-09 00:14:08,265 INFO ma9ic.wakeword.energy_engine: EnergyEngine detection (rms=7879, threshold=6600, consecutive_frames=3)
+2026-12-09 00:14:08,266 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:14:08,266 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:14:08,266 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:14:08,299 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:14:30,009 ERROR ma9ic.voice.mic_monitor: microphone stream ended unexpectedly
+2026-12-09 00:14:30,010 ERROR ma9ic.service: microphone error: microphone stream ended unexpectedly
+2026-12-09 00:14:30,010 INFO ma9ic.ui.status_indicator: Status: error microphone stream ended unexpectedly
+2026-12-09 00:14:30,076 ERROR ma9ic.main: Service error: microphone stream ended unexpectedly
+2026-12-09 00:15:15,995 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:15:15,996 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 00:15:16,017 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70
+2026-12-09 00:15:16,021 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 00:15:16,022 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 00:15:16,022 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+C to stop.
+2026-12-09 00:15:16,447 INFO ma9ic.wakeword.energy_engine: EnergyEngine detection (rms=7878, threshold=6600, consecutive_frames=3)
+2026-12-09 00:15:16,447 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:15:16,448 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:15:16,448 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:15:16,466 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:16:26,656 ERROR ma9ic.voice.mic_monitor: microphone stream ended unexpectedly
+2026-12-09 00:16:26,662 ERROR ma9ic.service: microphone error: microphone stream ended unexpectedly
+2026-12-09 00:16:26,663 INFO ma9ic.ui.status_indicator: Status: error microphone stream ended unexpectedly
+2026-12-09 00:16:26,729 ERROR ma9ic.main: Service error: microphone stream ended unexpectedly
+2026-12-09 00:16:44,101 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:16:44,103 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 00:16:44,143 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70
+2026-12-09 00:16:44,146 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 00:16:44,146 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 00:16:44,147 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+C to stop.
+2026-12-09 00:16:44,570 INFO ma9ic.wakeword.energy_engine: EnergyEngine detection (rms=7877, threshold=6600, consecutive_frames=3)
+2026-12-09 00:16:44,570 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:16:44,571 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:16:44,571 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:16:44,588 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:17:30,679 ERROR ma9ic.voice.mic_monitor: microphone stream ended unexpectedly
+2026-12-09 00:17:30,680 ERROR ma9ic.service: microphone error: microphone stream ended unexpectedly
+2026-12-09 00:17:30,680 INFO ma9ic.ui.status_indicator: Status: error microphone stream ended unexpectedly
+2026-12-09 00:17:30,748 ERROR ma9ic.main: Service error: microphone stream ended unexpectedly
+2026-12-09 00:29:02,866 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:29:02,868 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70
+2026-12-09 00:29:06,047 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:29:06,048 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1600 frames
+2026-12-09 00:29:07,696 INFO ma9ic.voice.mic_monitor: Microphone stopped
+2026-12-09 00:29:34,977 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:29:34,979 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 00:29:35,014 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70
+2026-12-09 00:29:35,017 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 00:29:35,018 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 00:29:35,018 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+C to stop.
+2026-12-09 00:29:36,015 INFO ma9ic.wakeword.energy_engine: EnergyEngine detection (rms=7879, threshold=6600, consecutive_frames=3)
+2026-12-09 00:29:36,015 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:29:36,016 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:29:36,016 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:29:36,033 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:32:52,873 INFO ma9ic.service: Received signal 2; shutting down gracefully
+2026-12-09 00:32:52,873 INFO ma9ic.service: VoiceService stopping...
+2026-12-09 00:32:52,943 INFO ma9ic.service: Service loop exited
+2026-12-09 00:32:52,962 INFO ma9ic.voice.mic_monitor: Microphone stopped
+2026-12-09 00:32:52,962 INFO ma9ic.ui.status_indicator: Status: idle Service stopped
+2026-12-09 00:32:52,963 INFO ma9ic.service: VoiceService stopped
+2026-12-09 00:32:53,006 INFO ma9ic.main: Ma9ic Voice stopped.
+2026-12-09 00:34:33,921 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 00:34:33,922 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 00:34:33,957 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70
+2026-12-09 00:34:33,959 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 00:34:33,959 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 00:34:33,960 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+C to stop.
+2026-12-09 00:34:34,850 INFO ma9ic.wakeword.energy_engine: EnergyEngine detection (rms=7881, threshold=6600, consecutive_frames=3)
+2026-12-09 00:34:34,851 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:34:34,851 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:34:34,851 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:34:34,886 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 00:52:44,441 INFO ma9ic.wakeword.energy_engine: EnergyEngine detection (rms=7893, threshold=6600, consecutive_frames=3)
+2026-12-09 00:52:44,451 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:52:44,451 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 00:52:44,451 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 00:52:44,632 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 01:02:40,696 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 01:02:40,705 ERROR ma9ic.wakeword.detector: failed to create wake-word engine: 'EnergyEngine' object has no attribute 'engine_name'
+2026-12-09 01:02:46,240 INFO ma9ic.service: Received signal 2; shutting down gracefully
+2026-12-09 01:02:46,242 INFO ma9ic.service: VoiceService stopping...
+2026-12-09 01:02:46,325 ERROR ma9ic.service: microphone error: microphone stream ended unexpectedly (exit code 1)
+2026-12-09 01:02:46,325 INFO ma9ic.ui.status_indicator: Status: error microphone stream ended unexpectedly (exit code 1)
+2026-12-09 01:02:46,392 ERROR ma9ic.main: Service error: microphone stream ended unexpectedly (exit code 1)
+2026-12-09 01:02:46,393 ERROR ma9ic.voice.mic_monitor: arecord exited unexpectedly with code 1
+2026-12-09 01:02:46,393 INFO ma9ic.service: Service loop exited
+2026-12-09 01:02:46,396 INFO ma9ic.ui.status_indicator: Status: idle Service stopped
+2026-12-09 01:02:46,401 INFO ma9ic.service: VoiceService stopped
+2026-12-09 01:02:46,401 INFO ma9ic.main: Ma9ic Voice stopped.
+2026-12-09 01:02:54,001 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 01:02:54,003 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70 model=<none>
+2026-12-09 01:02:57,120 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 01:02:57,121 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1600 frames
+2026-12-09 01:02:58,548 INFO ma9ic.voice.mic_monitor: Microphone stopped
+2026-12-09 01:04:23,463 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 01:04:23,465 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 01:04:23,499 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70 model=<none>
+2026-12-09 01:04:23,507 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 01:04:23,508 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 01:04:23,508 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+C to stop.
+2026-12-09 01:04:23,937 INFO ma9ic.wakeword.energy_engine: EnergyEngine detection (rms=7879, threshold=6600, consecutive_frames=3)
+2026-12-09 01:04:23,938 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 01:04:23,938 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 01:04:23,938 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 01:04:23,955 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 01:04:27,464 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 01:04:27,465 ERROR ma9ic.service: microphone is already owned by another Ma9icVoice instance (PID 49424). Refusing to start a second instance.
+2026-12-09 01:04:27,465 ERROR ma9ic.main: Could not start voice service: another Ma9icVoice instance holds the microphone lock (PID 49424)
+2026-12-09 01:04:35,970 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 01:04:35,971 ERROR ma9ic.service: microphone is already owned by another Ma9icVoice instance (PID 49424). Refusing to start a second instance.
+2026-12-09 01:04:35,971 ERROR ma9ic.main: Could not start voice service: another Ma9icVoice instance holds the microphone lock (PID 49424)
+2026-12-09 01:04:58,031 INFO ma9ic.service: Received signal 15; shutting down gracefully
+2026-12-09 01:04:58,031 INFO ma9ic.service: VoiceService stopping...
+2026-12-09 01:04:58,113 INFO ma9ic.service: Service loop exited
+2026-12-09 01:04:58,229 INFO ma9ic.voice.mic_monitor: Microphone stopped
+2026-12-09 01:04:58,229 INFO ma9ic.ui.status_indicator: Status: idle Service stopped
+2026-12-09 01:04:58,230 INFO ma9ic.service: VoiceService stopped
+2026-12-09 01:04:58,230 INFO ma9ic.main: Ma9ic Voice stopped.
+2026-12-09 01:05:06,398 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 01:05:06,400 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 01:05:06,436 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70 model=<none>
+2026-12-09 01:05:06,438 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 01:05:06,441 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 01:05:06,441 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+C to stop.
+2026-12-09 01:05:06,860 INFO ma9ic.wakeword.energy_engine: EnergyEngine detection (rms=7878, threshold=6600, consecutive_frames=3)
+2026-12-09 01:05:06,861 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 01:05:06,861 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 01:05:06,861 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 01:05:06,878 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 01:06:21,658 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 01:06:21,660 INFO ma9ic.ui.status_indicator: Status: listening Microphone active
+2026-12-09 01:06:21,677 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70 model=<none>
+2026-12-09 01:06:21,686 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1024 frames
+2026-12-09 01:06:21,687 INFO ma9ic.service: VoiceService started (muted=False)
+2026-12-09 01:06:21,687 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+C to stop.
+2026-12-09 01:06:22,082 INFO ma9ic.wakeword.energy_engine: EnergyEngine detection (rms=7879, threshold=6600, consecutive_frames=3)
+2026-12-09 01:06:22,083 INFO ma9ic.wakeword.detector: Wake phrase detected: Hey Ma9ic
+2026-12-09 01:06:22,083 INFO ma9ic.service: Wake phrase detected: Hey Ma9ic
+2026-12-09 01:06:22,083 INFO ma9ic.ui.status_indicator: Status: wake Hey Ma9ic
+2026-12-09 01:06:22,117 INFO ma9ic.main: === WAKE: Hey Ma9ic ===
+2026-12-09 01:06:25,525 INFO ma9ic.service: Received signal 2; shutting down gracefully
+2026-12-09 01:06:25,525 INFO ma9ic.service: VoiceService stopping...
+2026-12-09 01:06:25,539 INFO ma9ic.service: Service loop exited
+2026-12-09 01:06:25,654 INFO ma9ic.voice.mic_monitor: Microphone stopped
+2026-12-09 01:06:25,654 INFO ma9ic.ui.status_indicator: Status: idle Service stopped
+2026-12-09 01:06:25,655 INFO ma9ic.service: VoiceService stopped
+2026-12-09 01:06:25,691 INFO ma9ic.main: Ma9ic Voice stopped.
+2026-12-09 01:06:43,080 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 01:06:43,082 INFO ma9ic.wakeword.detector: Wake detector initialised: phrase=Hey Ma9ic engine=EnergyEngine sensitivity=0.70 model=<none>
+2026-12-09 01:06:43,245 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 01:06:43,246 INFO ma9ic.voice.mic_monitor: Microphone started: device=default rate=16000 ch=1 width=2 chunk=1600 frames
+2026-12-09 01:06:44,555 INFO ma9ic.voice.mic_monitor: Microphone stopped
+2026-12-09 02:06:23,808 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 02:06:23,810 INFO ma9ic.ui.status_indicator: Status: idle Ready — press Ctrl+M to record
+2026-12-09 02:06:23,820 INFO ma9ic.service: Ctrl+M hotkey armed: press once to start recording, again to submit
+2026-12-09 02:06:23,820 INFO ma9ic.service: VoiceService started (ready for Ctrl+M activation)
+2026-12-09 02:06:23,821 INFO ma9ic.ui.hotkey: Ctrl+m hotkey armed (polling X11 keymap)
+2026-12-09 02:06:23,821 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+M to start/stop recording, Ctrl+C to exit.
+2026-12-09 02:06:27,651 INFO ma9ic.service: Received signal 15; shutting down gracefully
+2026-12-09 02:06:27,652 INFO ma9ic.service: Received signal 15; shutting down gracefully
+2026-12-09 02:08:31,087 INFO ma9ic.service: Received signal 15; shutting down gracefully
+2026-12-09 02:08:38,474 INFO ma9ic: Logging initialised (level=INFO)
+2026-12-09 02:08:38,477 INFO ma9ic.ui.status_indicator: Status: idle Ready — press Ctrl+M to record
+2026-12-09 02:08:38,486 INFO ma9ic.service: Ctrl+M hotkey armed: press once to start recording, again to submit
+2026-12-09 02:08:38,487 INFO ma9ic.service: VoiceService started (ready for Ctrl+M activation)
+2026-12-09 02:08:38,487 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+M to start/stop recording, Ctrl+C to exit.
+2026-12-09 02:08:38,487 INFO ma9ic.ui.hotkey: Ctrl+m hotkey armed (polling X11 keymap)

@@ -1,0 +1,1 @@
+"""Ma9ic Voice - ai package (AI / assistant - Stage 1 stub)."""

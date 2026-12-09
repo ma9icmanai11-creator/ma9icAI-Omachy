@@ -1,0 +1,1 @@
+"""Ma9ic Voice - desktop package (desktop integration)."""

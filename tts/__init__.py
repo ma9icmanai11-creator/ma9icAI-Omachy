@@ -1,0 +1,1 @@
+"""Ma9ic Voice - tts package (text-to-speech - Stage 1 stub)."""

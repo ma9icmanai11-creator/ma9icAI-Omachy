@@ -1,0 +1,1 @@
+"""Ma9ic Voice - speech package (speech recognition - Stage 1 stub)."""

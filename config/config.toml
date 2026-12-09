@@ -1,0 +1,60 @@
+# Ma9ic Voice - Stage 1 configuration
+# Edit these values to tune behaviour. No restart of the system is required;
+# the service reloads this file on startup.
+
+[audio]
+# Capture device/device string understood by arecord. Leave empty for default.
+device = "default"
+sample_rate = 16000
+channels = 1
+sample_width = 2          # bytes (16-bit)
+# Size of each audio chunk read from the microphone, in frames.
+chunk_frames = 1024
+# How long (seconds) the service keeps the microphone open continuously.
+# 0 = keep open indefinitely until shutdown.
+continuous_seconds = 0
+
+[wake]
+# Spoken wake phrase the service listens for.
+phrase = "Hey Ma9ic"
+# Detection sensitivity, 0.0 (very lax) to 1.0 (very strict).
+# Meaning depends on the selected engine; for the built-in energy engine it
+# controls the speech-energy threshold.
+sensitivity = 0.7
+# Which wake-word engine to use: "energy" (builtin placeholder) or a custom
+# module path implementing wakeword.engine.WakeWordEngine.
+# Set engine = "openwakeword" to use genuine keyword detection via
+# https://github.com/dscripka/openWakeWord (installed in the project venv).
+engine = "energy"
+# Path to a trained openWakeWord .onnx model for the configured phrase.
+# Leave empty to disable openWakeWord (falls back to the energy engine).
+# openWakeWord ships only generic models (alexa, hey_mycroft, ...) — there is
+# no "Hey Ma9ic" model. Train one and point model_path at it to use real
+# detection. Do not download unverified models.
+model_path = ""
+# Confidence threshold for openWakeWord detection (0.0 = strict, 1.0 = lax).
+# Only used when engine = "openwakeword" and model_path is set.
+threshold = 0.5
+# Seconds the service stays "active" after a wake phrase before returning to
+# idle listening.
+cooldown_seconds = 3.0
+
+[mute]
+# Start the service muted (microphone ignored) on boot.
+start_muted = false
+
+[ui]
+# Show a desktop notification on state changes (mute, wake, error).
+notify = true
+# Notification urgency: low, normal, critical.
+urgency = "normal"
+
+[logging]
+# log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+level = "INFO"
+# Directory for log files (relative to project root or absolute).
+dir = "logs"
+max_bytes = 1048576
+backup_count = 3
+# Also echo logs to stdout.
+stdout = true

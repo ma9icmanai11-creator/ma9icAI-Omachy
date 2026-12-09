@@ -1,0 +1,1 @@
+"""Ma9ic Voice - ui package (status indicator)."""

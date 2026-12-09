@@ -1,0 +1,1 @@
+"""Ma9ic Voice - wakeword package (wake phrase detection)."""
