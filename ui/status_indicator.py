@@ -85,11 +85,11 @@ class StatusIndicator:
         if status == "muted":
             self.notifier.mic_muted()
         elif status == "listening":
-            self.notifier.status("Ma9ic Voice — listening", "Microphone on — speak now")
+            self.notifier.status("Microphone on — speak now")
         elif status == "processing":
-            self.notifier.status("Ma9ic Voice — processing", message or "Transcribing and thinking…")
+            self.notifier.status(message or "Transcribing and thinking…")
         elif status == "speaking":
-            self.notifier.status("Ma9ic Voice — speaking", message or "Speaking response…")
+            self.notifier.status(message or "Speaking response…")
         elif status == "wake":
             self.notifier.wake_detected(message or "wake phrase")
         elif status == "error":
