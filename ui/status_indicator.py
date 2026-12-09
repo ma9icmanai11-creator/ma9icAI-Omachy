@@ -20,11 +20,22 @@ from desktop.notifications import Notifier
 
 logger = logging.getLogger("ma9ic.ui.status_indicator")
 
-Status = Literal["listening", "muted", "wake", "error", "idle"]
+Status = Literal["listening", "processing", "speaking", "muted", "wake", "error", "idle"]
 
 
 class StatusIndicator:
-    """Reflect microphone and wake-detection state to the user.
+    """Reflect microphone and voice-pipeline state to the user.
+
+    Status values
+    -------------
+    ``listening``
+        Microphone is open and recording (CTRL + M, first press).
+    ``processing``
+        Captured audio is being run through speech -> AI -> TTS.
+    ``speaking``
+        The assistant's response is being spoken.
+    ``muted`` / ``wake`` / ``error`` / ``idle``
+        As before.
 
     Parameters
     ----------
@@ -73,8 +84,12 @@ class StatusIndicator:
             return
         if status == "muted":
             self.notifier.mic_muted()
-        elif status == "unmuted" or status == "listening":
-            self.notifier.mic_unmuted()
+        elif status == "listening":
+            self.notifier.status("Ma9ic Voice — listening", "Microphone on — speak now")
+        elif status == "processing":
+            self.notifier.status("Ma9ic Voice — processing", message or "Transcribing and thinking…")
+        elif status == "speaking":
+            self.notifier.status("Ma9ic Voice — speaking", message or "Speaking response…")
         elif status == "wake":
             self.notifier.wake_detected(message or "wake phrase")
         elif status == "error":

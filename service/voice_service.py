@@ -509,7 +509,7 @@ class VoiceService:
         )
         self._mic.start()
         if self._indicator is not None:
-            self._indicator.set("recording", "Recording…")
+            self._indicator.set("listening", "Microphone on — speak now")
         if self._notifier is not None:
             self._notifier.status("Recording — speak now")
         logger.info("Manual recording started")
@@ -553,6 +553,8 @@ class VoiceService:
 
             recognizer = SpeechRecognizer()
             try:
+                if self._indicator is not None:
+                    self._indicator.set("processing", "Transcribing…")
                 text = recognizer.transcribe(audio)
             finally:
                 recognizer.close()
@@ -565,12 +567,14 @@ class VoiceService:
 
             assistant = Assistant()
             try:
+                if self._indicator is not None:
+                    self._indicator.set("processing", "Thinking…")
                 response = assistant.handle(text)
             finally:
                 assistant.close()
 
             if self._indicator is not None:
-                self._indicator.set("idle", "Speaking response")
+                self._indicator.set("speaking", "Speaking response…")
             tts = TTS()
             try:
                 tts.speak(response)
