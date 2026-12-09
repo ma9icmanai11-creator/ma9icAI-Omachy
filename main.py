@@ -10,6 +10,10 @@ pipeline. The keybinding runs ``ma9ic-voice toggle``, which sends a ``toggle``
 command to this service's UNIX command socket (``logs/ma9ic_voice.sock``). No
 X11 keymap polling or grabbing is used.
 
+The ``toggle`` command/socket design is adapted from wombatoperator/omarchy-voice
+(MIT License), whose ``omarchy-voice listen toggle`` drives its daemon the same
+way.
+
 The wake-word system (``wakeword/``) is preserved for possible future use but is
 *not* started by default: Ma9ic Voice does not automatically listen for "Hey
 Ma9ic", and the wake-word detector does not run in the background.

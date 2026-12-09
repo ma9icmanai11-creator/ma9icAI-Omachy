@@ -1,14 +1,20 @@
 """Ma9ic Voice service.
 
-Orchestrates manual (Ctrl+M) voice activation, mute/unmute, status
+Orchestrates manual (CTRL + M) voice activation, mute/unmute, status
 indication, and graceful shutdown. All configuration is read from
 ``config/config.toml``; no hardware is touched until recording is requested,
 and ``stop()`` (or a signal) closes everything cleanly.
 
+The command socket (``logs/ma9ic_voice.sock``) replaces the previous X11
+keymap-polling hotkey: the native Omarchy/Hyprland CTRL + M keybinding runs
+``ma9ic-voice toggle``, which sends a ``toggle`` command here. This activation
+design is adapted from wombatoperator/omarchy-voice (MIT License), whose
+``omarchy-voice listen toggle`` drives a daemon the same way.
+
 The wake-word system (``wakeword/``) is preserved for possible future use but
 is *not* started by default: Ma9ic Voice no longer listens for "Hey Ma9ic"
 automatically, and the wake-word detector does not run in the background.
-Voice input is triggered explicitly with the Ctrl+M hotkey.
+Voice input is triggered explicitly with the CTRL + M keybinding.
 """
 
 from __future__ import annotations

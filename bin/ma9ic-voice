@@ -7,6 +7,9 @@
 # Press once to start recording; press again to stop and submit the captured
 # audio through the speech -> AI -> TTS pipeline. Replaces the previous X11
 # keymap-polling hotkey listener with a UNIX command socket.
+#
+# The toggle/command-socket design is adapted from wombatoperator/omarchy-voice
+# (MIT License), whose `omarchy-voice toggle` wrapper drives its daemon.
 
 set -euo pipefail
 

@@ -5,13 +5,19 @@ already on the system: ``hyprctl`` (windows, workspaces, monitors), ``grim``
 (screen capture) and ``omarchy`` (application launching). No OpenAI, no paid
 API, no second voice assistant.
 
+The capability surface (launch apps, inspect/manage windows and workspaces,
+inspect the screen) and the Hyprland-native dispatch style are adapted from
+wombatoperator/omarchy-voice (MIT License), scoped here to what runs locally
+without a model or paid API.
+
 Every mutating action passes through :class:`desktop.policy.SafetyPolicy`
 before it runs:
 
 * Read-only inspection (windows, workspaces, focused window, screen) is
   ``allow`` and never needs confirmation.
 * Mutating actions (launch an app, focus/close a window, switch workspaces,
-  run a background command) are ``confirm`` and require ``confirmed=True``.
+  run a background command, type text) are ``confirm`` and require
+  ``confirmed=True``.
 * Dangerous commands are ``block`` and never run.
 
 Model output only ever *requests* an action; it never executes anything

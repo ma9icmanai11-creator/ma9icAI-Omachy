@@ -11,11 +11,11 @@ does on the desktop. Three verdicts exist:
 * ``block`` — dangerous commands (rm -rf, shutdown, ssh, sudo, curl | bash,
   ...). These never run, regardless of confirmation.
 
-The policy is enforced *server side* inside :class:`DesktopController`. Model
-output (the assistant's reply) only ever *requests* an action; it never
-executes anything directly, so model output can never bypass these
-restrictions. Confirmation is an explicit argument to ``enforce``, not
-something the model can forge by asking nicely.
+This safety gate is adapted from the policy design in
+wombatoperator/omarchy-voice (MIT License): confirmation is an explicit
+argument to :meth:`enforce`, never something the model can forge, and model
+output can never bypass these restrictions because enforcement happens server
+side in :class:`desktop.control.DesktopController`.
 """
 
 from __future__ import annotations

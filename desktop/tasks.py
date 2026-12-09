@@ -10,9 +10,11 @@ are tracked by id:
 * :meth:`list` returns a snapshot of all tasks.
 * :meth:`stop` terminates a running task.
 
-This is intentionally local and synchronous under the hood (subprocess +
-polling): no task queue server, no paid service, no model required. Every task
-is still gated by the safety policy before it starts.
+The durable-task design (submit -> inspect -> cancel -> report completion) is
+adapted from wombatoperator/omarchy-voice (MIT License), simplified here to a
+local in-memory task manager using only the standard library: no task queue
+server, no paid service, no model required. Every task is gated by the safety
+policy before it starts.
 """
 
 from __future__ import annotations
