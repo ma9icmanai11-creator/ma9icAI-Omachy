@@ -17,6 +17,7 @@ import fcntl
 import logging
 import os
 import signal
+import socket
 import threading
 import time
 import tomllib
@@ -26,11 +27,6 @@ from typing import Callable, Optional
 from voice.mic_monitor import MicrophoneMonitor, MicrophoneError
 from ui.status_indicator import StatusIndicator
 from desktop.notifications import Notifier
-
-try:
-    from ui.hotkey import HotkeyListener
-except Exception:  # pragma: no cover - ui.hotkey is stdlib-only; defensive
-    HotkeyListener = None  # type: ignore[assignment, misc]
 
 logger = logging.getLogger("ma9ic.service")
 
@@ -59,8 +55,14 @@ class VoiceService:
         self._notifier: Optional[Notifier] = None
         self._indicator: Optional[StatusIndicator] = None
 
-        # Ctrl+M hotkey listener (armed on start).
-        self._hotkey: Optional[HotkeyListener] = None
+        # UNIX command socket (armed on start). The native Omarchy/Hyprland
+        # CTRL + M keybinding runs ``ma9ic-voice toggle``, which connects here
+        # and asks the running service to start or stop recording. This replaces
+        # the previous X11 keymap-polling hotkey listener.
+        self._command_socket_path = Path("logs") / "ma9ic_voice.sock"
+        self._command_server: Optional[socket.socket] = None
+        self._command_thread: Optional[threading.Thread] = None
+        self._command_running = threading.Event()
 
         # ---- runtime state ----
         self._running = threading.Event()
@@ -181,14 +183,15 @@ class VoiceService:
         )
         self._indicator.set("idle", "Ready — press Ctrl+M to record")
 
-        # Arm the Ctrl+M hotkey for manual voice activation.
-        self._arm_hotkey()
+        # Command socket for the native Omarchy/Hyprland CTRL + M keybinding.
+        # No microphone is opened and no wake-word detector is started here.
+        self._start_command_socket()
 
-        logger.info("VoiceService started (ready for Ctrl+M activation)")
+        logger.info("VoiceService started (ready for CTRL + M activation)")
 
     def stop(self) -> None:
         """Stop everything and release the microphone. Idempotent."""
-        self._stop_hotkey()
+        self._stop_command_socket()
 
         # Finish any in-progress recording and release the microphone.
         with self._recording_lock:
@@ -214,38 +217,101 @@ class VoiceService:
         self._release_mic_lock()
         logger.info("VoiceService stopped")
 
-    def _arm_hotkey(self) -> None:
-        """Arm the Ctrl+M hotkey listener for manual voice activation.
+    # ------------------------------------------------------------------ #
+    # Command socket (native Omarchy/Hyprland CTRL + M activation)
+    # ------------------------------------------------------------------ #
+    def _start_command_socket(self) -> None:
+        """Listen on a UNIX socket for ``toggle``/``status`` commands.
 
-        The listener runs on its own daemon thread and toggles recording on
-        each key press. No wake-word detector runs in the background.
+        The Hyprland CTRL + M keybinding runs ``ma9ic-voice toggle``, which
+        connects here. The socket lives only while the service runs and is
+        unlinked on shutdown, so there are no stale sockets after a crash.
         """
-        if HotkeyListener is None:
-            logger.warning("HotkeyListener unavailable; Ctrl+M activation disabled")
+        if self._command_server is not None:
+            logger.warning("command socket already armed")
             return
-        if self._hotkey is not None:
-            logger.warning("hotkey listener already armed")
-            return
-
-        def on_press() -> None:
-            # Runs on the hotkey listener thread. Toggle recording without
-            # blocking the listener for long.
-            self.toggle_recording()
-
-        self._hotkey = HotkeyListener(key="m", modifier="control", callback=on_press)
-        self._hotkey.start()
-        logger.info(
-            "Ctrl+M hotkey armed: press once to start recording, again to submit"
-        )
-
-    def _stop_hotkey(self) -> None:
-        """Stop the Ctrl+M hotkey listener (idempotent)."""
-        if self._hotkey is not None:
+        log_dir = Path("logs")
+        log_dir.mkdir(parents=True, exist_ok=True)
+        sock_path = self._command_socket_path
+        if sock_path.exists():
             try:
-                self._hotkey.stop(timeout=5.0)
-            except Exception as exc:  # pragma: no cover - defensive
-                logger.warning("error stopping hotkey listener: %s", exc)
-            self._hotkey = None
+                sock_path.unlink()
+            except OSError as exc:
+                logger.warning("could not remove stale command socket: %s", exc)
+
+        try:
+            server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            server.bind(str(sock_path))
+            server.listen(4)
+            server.settimeout(0.5)
+        except OSError as exc:
+            logger.error("could not bind command socket: %s", exc)
+            return
+
+        self._command_server = server
+        self._command_running.set()
+        self._command_thread = threading.Thread(
+            target=self._command_loop, name="ma9ic-command", daemon=True
+        )
+        self._command_thread.start()
+        logger.info("Command socket armed: %s", sock_path)
+
+    def _stop_command_socket(self) -> None:
+        """Stop the command socket listener (idempotent)."""
+        self._command_running.clear()
+        server = self._command_server
+        self._command_server = None
+        if server is not None:
+            try:
+                server.close()
+            except OSError as exc:  # pragma: no cover - defensive
+                logger.warning("error closing command socket: %s", exc)
+        thread = self._command_thread
+        self._command_thread = None
+        if thread is not None and thread is not threading.current_thread():
+            thread.join(timeout=5.0)
+            if thread.is_alive():  # pragma: no cover - defensive
+                logger.warning("command socket thread did not exit after shutdown")
+        try:
+            self._command_socket_path.unlink(missing_ok=True)
+        except OSError:  # pragma: no cover - defensive
+            pass
+
+    def _command_loop(self) -> None:
+        """Accept connections and run the requested command."""
+        server = self._command_server
+        if server is None:
+            return
+        while self._command_running.is_set():
+            try:
+                conn, _ = server.accept()
+            except socket.timeout:
+                continue
+            except OSError:
+                break
+            with conn:
+                try:
+                    data = conn.recv(4096).decode(errors="replace").strip()
+                except OSError:
+                    continue
+                response = self._handle_command(data)
+                try:
+                    conn.sendall(response.encode())
+                except OSError:  # pragma: no cover - defensive
+                    pass
+
+    def _handle_command(self, command: str) -> str:
+        """Run a single command received over the command socket."""
+        if command == "toggle":
+            try:
+                self.toggle_recording()
+                return "ok toggled"
+            except Exception as exc:  # pragma: no cover - never crash the listener
+                logger.exception("toggle command failed")
+                return f"error {exc}"
+        if command == "status":
+            return "ok recording" if self.is_recording else "ok idle"
+        return "error unknown command"
 
     # ------------------------------------------------------------------ #
     # State

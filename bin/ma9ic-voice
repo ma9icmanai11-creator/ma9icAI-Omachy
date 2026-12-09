@@ -1,0 +1,18 @@
+#!/bin/bash
+# ma9ic-voice — send one toggle to the running Ma9ic Voice service.
+#
+# Bound to the native Omarchy/Hyprland CTRL + M keybinding:
+#   o.bind("CTRL + M", "Toggle voice recording", "ma9ic-voice toggle")
+#
+# Press once to start recording; press again to stop and submit the captured
+# audio through the speech -> AI -> TTS pipeline. Replaces the previous X11
+# keymap-polling hotkey listener with a UNIX command socket.
+
+set -euo pipefail
+
+# Project root (single-user desktop install). The command socket lives at
+# $MA9IC_VOICE_ROOT/logs/ma9ic_voice.sock.
+MA9IC_VOICE_ROOT="${MA9IC_VOICE_ROOT:-/home/ma9ic/Ma9icVoice}"
+
+cd "$MA9IC_VOICE_ROOT"
+exec python3 main.py toggle "$@"

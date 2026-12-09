@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Ma9ic Voice - Stage 1.
+"""Ma9ic Voice - Stage 2.
 
 A local, low-resource voice assistant that transcribes speech on demand.
 
-Voice input is triggered manually with the ``Ctrl+M`` hotkey: press it once to
-start recording and again to stop and submit the captured audio through the
-speech recognition -> AI backend -> text-to-speech pipeline.
+Voice input is triggered through the native Omarchy/Hyprland ``CTRL + M``
+keybinding: press it once to start recording and again to stop and submit the
+captured audio through the speech recognition -> AI backend -> text-to-speech
+pipeline. The keybinding runs ``ma9ic-voice toggle``, which sends a ``toggle``
+command to this service's UNIX command socket (``logs/ma9ic_voice.sock``). No
+X11 keymap polling or grabbing is used.
 
 The wake-word system (``wakeword/``) is preserved for possible future use but is
 *not* started by default: Ma9ic Voice does not automatically listen for "Hey
@@ -15,10 +18,11 @@ Usage:
     python3 main.py              # run the service
     python3 main.py test-mic     # verify microphone access
     python3 main.py test-engine  # verify the wake-word engine initialises
+    python3 main.py toggle       # send one toggle to a running service
     python3 main.py mute         # send mute to a running instance (future)
     python3 main.py unmute       # send unmute to a running instance (future)
 
-Stage 1 does NOT install any AI model, does not use pip, and only uses Python
+Stage 2 does NOT install any AI model, does not use pip, and only uses Python
 stdlib plus the already-installed ``arecord``/``notify-send``.
 """
 
@@ -61,7 +65,7 @@ def cmd_run(config_path: str) -> int:
         service.stop()
         return 1
     logger.info(
-        "Ma9ic Voice running. Press Ctrl+M to start/stop recording, Ctrl+C to exit."
+        "Ma9ic Voice running. Press CTRL + M to start/stop recording, Ctrl+C to exit."
     )
     try:
         while service._running.is_set():  # noqa: SLF001
@@ -135,6 +139,31 @@ def cmd_test_engine(config_path: str) -> int:
     return 0
 
 
+def cmd_toggle(config_path: str) -> int:
+    """Send a single ``toggle`` command to a running Ma9ic Voice service.
+
+    Used by the ``ma9ic-voice toggle`` command bound to the Omarchy/Hyprland
+    ``CTRL + M`` keybinding. The service's command socket must be active.
+    """
+    VoiceService.setup_logging(config_path)
+    import socket
+
+    sock_path = Path("logs") / "ma9ic_voice.sock"
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+            s.connect(str(sock_path))
+            s.sendall(b"toggle")
+            response = s.recv(4096).decode(errors="replace").strip()
+    except FileNotFoundError:
+        print("toggle: no Ma9ic Voice service is running (start with `python3 main.py run`).")
+        return 1
+    except (ConnectionRefusedError, OSError) as exc:
+        print(f"toggle: could not reach the voice service: {exc}")
+        return 1
+    print(f"toggle: {response}")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Ma9ic Voice - Stage 1")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -146,6 +175,9 @@ def main(argv=None) -> int:
 
     p_test_engine = sub.add_parser("test-engine", help="verify wake-word engine")
     p_test_engine.add_argument("--config", default="config/config.toml")
+
+    p_toggle = sub.add_parser("toggle", help="send one toggle to a running service")
+    p_toggle.add_argument("--config", default="config/config.toml")
 
     sub.add_parser("mute", help="mute (placeholder - service not yet daemonised)")
     sub.add_parser("unmute", help="unmute (placeholder - service not yet daemonised)")
@@ -160,6 +192,8 @@ def main(argv=None) -> int:
         return cmd_test_mic(config_path)
     if args.command == "test-engine":
         return cmd_test_engine(config_path)
+    if args.command == "toggle":
+        return cmd_toggle(config_path)
     if args.command in ("mute", "unmute"):
         print(f"{args.command}: not implemented in Stage 1 (no daemon yet).")
         return 0

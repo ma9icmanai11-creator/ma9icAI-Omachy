@@ -420,3 +420,4 @@
 2026-12-09 02:08:38,487 INFO ma9ic.service: VoiceService started (ready for Ctrl+M activation)
 2026-12-09 02:08:38,487 INFO ma9ic.main: Ma9ic Voice running. Press Ctrl+M to start/stop recording, Ctrl+C to exit.
 2026-12-09 02:08:38,487 INFO ma9ic.ui.hotkey: Ctrl+m hotkey armed (polling X11 keymap)
+2026-12-09 02:11:49,374 INFO ma9ic: Logging initialised (level=INFO)

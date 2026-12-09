@@ -1,18 +1,20 @@
-"""Tests for manual Ctrl+M voice activation and recording state.
+"""Tests for manual CTRL + M voice activation and recording state.
 
 Covers:
-* service.start() arms the hotkey without opening the microphone.
-* Ctrl+M toggle starts / stops recording exactly once (no duplicate streams).
+* service.start() arms the command socket without opening the microphone.
+* CTRL + M toggle starts / stops recording exactly once (no duplicate streams).
 * The microphone is opened only while recording and released afterwards.
 * Empty recordings are not submitted to the AI pipeline.
 * Microphone errors (including mid-recording disconnect) are handled without
   crashing.
+* The captured audio flows through the speech -> AI -> TTS pipeline.
 """
 
 from __future__ import annotations
 
 import os
 import shutil
+import socket
 import sys
 import tempfile
 import time
@@ -35,6 +37,15 @@ def _wait_for(condition, timeout=5.0):
             return True
         time.sleep(0.02)
     return condition()
+
+
+def _send_command(command: str, sock_path: str, timeout: float = 5.0) -> str:
+    """Send one command to the service's UNIX socket and return the reply."""
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+        s.settimeout(timeout)
+        s.connect(sock_path)
+        s.sendall(command.encode())
+        return s.recv(4096).decode(errors="replace").strip()
 
 
 class ManualActivationTestCase(unittest.TestCase):
@@ -61,15 +72,40 @@ class ManualActivationTestCase(unittest.TestCase):
     # ------------------------------------------------------------------ #
     # Service start
     # ------------------------------------------------------------------ #
-    def test_start_arms_hotkey_without_opening_microphone(self):
+    def test_start_arms_command_socket_without_opening_microphone(self):
         service = self._make_service()
-        with patch("service.voice_service.HotkeyListener") as mock_hl, \
-                patch("service.voice_service.MicrophoneMonitor") as mock_mic:
+        with patch("service.voice_service.MicrophoneMonitor") as mock_mic:
             service.start()
-            mock_hl.assert_called_once()  # Ctrl+M hotkey armed
-            mock_mic.assert_not_called()  # mic not opened at start
+            # MicrophoneMonitor must not be constructed at service start.
+            mock_mic.assert_not_called()
             self.assertTrue(service._running.is_set())
             self.assertFalse(service.is_recording)
+            # The CTRL + M command socket is live.
+            self.assertTrue(service._command_socket_path.exists())
+            self.assertIsNotNone(service._command_server)
+        service.stop()
+        self.assertFalse(service._command_socket_path.exists())
+
+    def test_command_socket_toggle_starts_and_stops_recording(self):
+        service = self._make_service()
+        mock_mic = MagicMock()
+        mock_mic.read_chunk.return_value = None
+        with patch("service.voice_service.MicrophoneMonitor", return_value=mock_mic):
+            service.start()
+            try:
+                sock_path = str(service._command_socket_path)
+                # First CTRL + M: start recording.
+                self.assertEqual(_send_command("toggle", sock_path), "ok toggled")
+                self.assertTrue(_wait_for(lambda: mock_mic.start.called, timeout=5.0))
+                self.assertTrue(service.is_recording)
+                mock_mic.start.assert_called_once()
+                # Second CTRL + M: stop recording and submit.
+                self.assertEqual(_send_command("toggle", sock_path), "ok toggled")
+                self.assertTrue(_wait_for(lambda: not service.is_recording, timeout=5.0))
+                self.assertFalse(service.is_recording)
+                mock_mic.stop.assert_called_once()
+            finally:
+                service.stop()
 
     # ------------------------------------------------------------------ #
     # Recording start / stop
