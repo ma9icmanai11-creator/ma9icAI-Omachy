@@ -192,3 +192,18 @@ class DesktopController:
         if rc == 0:
             return True, f"moved {address} to workspace {workspace}"
         return False, err.strip() or f"exit {rc}"
+
+    def type_text(self, text: str, confirmed: bool = False) -> tuple[bool, str]:
+        """Type ``text`` into the focused window via ``wtype`` (terminals, etc.).
+
+        Requires confirmation. Only available when ``wtype`` is installed.
+        """
+        self.policy.enforce("type_text", confirmed)
+        if not self._have("wtype"):
+            return False, "wtype is not installed; cannot type text"
+        cmd = ["wtype", text]
+        rc, out, err = self._run(cmd)
+        if rc == 0:
+            logger.info("typed %d characters into focused window", len(text))
+            return True, f"typed {len(text)} characters"
+        return False, err.strip() or f"exit {rc}"

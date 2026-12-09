@@ -41,6 +41,7 @@ CONFIRM_ACTIONS = frozenset({
     "move_to_workspace",
     "switch_workspace",
     "run_background_command",
+    "type_text",
 })
 
 # Shell-command patterns that are always destructive or dangerous. Blocked

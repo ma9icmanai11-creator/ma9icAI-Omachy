@@ -156,6 +156,36 @@ class DesktopControllerTestCase(unittest.TestCase):
             timeout=15.0,
         )
 
+    @patch("desktop.control.subprocess.run")
+    def test_type_text_requires_confirmation_and_wtype(self, mock_run):
+        c = DesktopController(policy=self.policy)
+        with self.assertRaises(ConfirmationRequired):
+            c.type_text("hello")
+        mock_run.assert_not_called()
+
+    @patch("desktop.control.subprocess.run")
+    def test_type_text_types_via_wtype_when_confirmed(self, mock_run):
+        mock_run.return_value = _completed(0, "", "")
+        c = DesktopController(policy=self.policy)
+        ok, msg = c.type_text("hello terminal", confirmed=True)
+        self.assertTrue(ok)
+        self.assertIn("typed 14 characters", msg)
+        mock_run.assert_called_once_with(
+            ["wtype", "hello terminal"],
+            capture_output=True,
+            text=True,
+            timeout=15.0,
+        )
+
+    @patch("desktop.control.subprocess.run")
+    def test_type_text_reports_missing_wtype(self, mock_run):
+        c = DesktopController(policy=self.policy)
+        with patch.object(c, "_have", return_value=False):
+            ok, msg = c.type_text("hello", confirmed=True)
+        self.assertFalse(ok)
+        self.assertIn("wtype", msg)
+        mock_run.assert_not_called()
+
     # ------------------------------------------------------------------ #
     # Safety policy blocks dangerous / unconfirmed action paths
     # ------------------------------------------------------------------ #

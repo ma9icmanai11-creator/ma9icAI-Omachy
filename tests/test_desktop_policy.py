@@ -48,6 +48,7 @@ class SafetyPolicyTestCase(unittest.TestCase):
             "switch_workspace",
             "move_to_workspace",
             "run_background_command",
+            "type_text",
         ):
             self.assertEqual(self.policy.classify_action(action), CONFIRM)
             self.assertFalse(self.policy.is_read_only(action))
