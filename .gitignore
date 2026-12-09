@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+logs/*.log
+logs/mic_status.txt
+.venv/
+venv/
